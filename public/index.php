@@ -19,7 +19,8 @@ header('Content-Type: application/json; charset=utf-8');
 if ($path === '/health') {
     echo json_encode([
         'status' => 'ok',
-        'app'    => 'infoklas-app',
+        'app'     => 'infoklas-app',
+        'version' => '0.1.0',
         'env'    => $_ENV['APP_ENV'] ?? 'unknown',
         'php'    => PHP_VERSION,
         'time'   => date(DATE_ATOM),
