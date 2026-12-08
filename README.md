@@ -1,21 +1,34 @@
 # Інфо-клас
 
-Навчальний вебзастосунок «Інфо-клас» (лабораторна робота № 1–2).
+Навчальний вебзастосунок «Інфо-клас» (лабораторні роботи № 1–2).
 
 ## Вимоги до середовища
-- PHP 8.2+ (`pdo_mysql`, `mbstring`, `json`, `curl`)
+- PHP 8.2+ (розширення `pdo_mysql`, `mbstring`, `json`, `curl`)
 - Composer 2.x
-- Node.js LTS (v20+) і npm
+- Node.js LTS (v20+) та npm
 - Git 2.x
 
-## Запуск
-1. Скопіюйте `.env.example` у `.env` та за потреби оновіть параметри.
+## Інструкція встановлення та запуск
+1. Скопіюйте `.env.example` у `.env` та за потреби оновіть параметри підключення.
 2. Встановіть залежності: `composer install` та `npm install`.
 3. Перевірте середовище: `php scripts/check-env.php`.
-4. Запустіть сервер: `php -S localhost:8000 -t public`.
+4. Запустіть вбудований сервер: `php -S localhost:8000 -t public`.
+5. Відкрийте у браузері `http://localhost:8000/home.html` або `http://localhost:8000/health`.
 
 ## Структура каталогів
-`public/`, `src/`, `config/`, `database/`, `tests/`, `docs/`, `storage/`, `scripts/`.
+- `public/` — публічні файли та точка входу `index.php`, статична сторінка `home.html`
+- `src/` — вихідний код застосунку (PSR-4: `Http`, `Controllers`, `Repositories`)
+- `config/` — конфігураційні файли
+- `database/` — схеми та міграції бази даних
+- `tests/` — тести
+- `docs/` — документація (зокрема `architecture.md`)
+- `storage/` — логи та службові дані
+- `scripts/` — допоміжні скрипти (зокрема `check-env.php`)
+
+## Репозиторій, гілки та коміти
+- Репозиторій: `https://github.com/ВАШ_ЛОГІН/infoklas-app`
+- Гілки: основна гілка `main`, розробка нових функцій та змін ведеться у гілках `feature/<назва>` з подальшим злиттям через Pull Request.
+- Угода про коміти (Conventional Commits): `<тип>: <короткий опис>` (наприклад, `feat:`, `fix:`, `docs:`, `chore:`).
 
 ## Автор
 Валентин Самборський.
