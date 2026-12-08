@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Навчальні матеріали з інформатики за класами">
+  <title>Матеріали — Інфо-клас</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">Інфо-клас</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="main-nav" id="menu" aria-label="Головне меню">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="materials.html" aria-current="page">Матеріали</a></li>
+          <li><a href="tasks.html">Завдання</a></li>
+          <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="container layout">
+    <section aria-labelledby="m-title">
+      <h1 id="m-title">Матеріали за класами</h1>
+      <p>Добірка конспектів, практичних робіт і зовнішніх довідників.</p>
+      <div class="cards">
+        <article class="card card--featured" data-topic="python">
+          <h2 class="card__title">Python для 7–8 класів</h2>
+          <p class="card__meta">7–8 класи · конспект і вправи</p>
+          <p>Змінні, умови, цикли та базові алгоритми.</p>
+          <a class="btn" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Документація Python</a>
+        </article>
+        <article class="card" data-topic="web" data-new>
+          <h2 class="card__title">HTML та CSS</h2>
+          <p class="card__meta">8–9 класи · практика</p>
+          <p>Семантична розмітка, адаптивні сітки та доступність.</p>
+          <a class="btn" href="index.html">На головну</a>
+        </article>
+        <article class="card" data-topic="tables">
+          <h2 class="card__title">Таблиці та бази даних</h2>
+          <p class="card__meta">9–10 класи · презентації</p>
+          <p>Обробка даних, фільтрація та візуалізація.</p>
+          <a class="btn" href="contacts.html">Задати питання</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">© 2026 Інфо-клас. Усі матеріали для навчальних цілей.</div>
+  </footer>
+</body>
+</html>

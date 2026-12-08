@@ -1,0 +1,129 @@
+/* ---------- 1. Змінні та скидання ---------- */
+:root {
+  --c-bg: #f5f7fa;
+  --c-text: #14213d;
+  --c-muted: #5c6573;
+  --c-accent: #fca311;
+  --c-link: #0b5ed7;
+  --c-border: #dfe3ea;
+  --radius: 10px;
+  --space: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 1rem/1.6 'Roboto', Arial, sans-serif;
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
+a { color: var(--c-link); }
+.container { width: min(100% - 2 * var(--space), 1100px); margin-inline: auto; }
+.stack > * + * { margin-top: var(--space); }
+
+/* доступність */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--c-accent); outline-offset: 2px;
+}
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: var(--space); top: var(--space); background: #fff; padding: 8px 12px; z-index: 10; }
+
+/* ---------- 2. Шапка й меню (mobile-first) ---------- */
+.site-header { background: var(--c-text); color: #fff; position: sticky; top: 0; z-index: 5; }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: 12px; }
+.logo { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.burger { background: none; border: 1px solid #fff; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+
+.main-nav { display: none; width: 100%; }
+.main-nav.open { display: block; }
+.main-nav ul { list-style: none; margin: 0; padding: 0; }
+.main-nav > ul > li + li { margin-top: 4px; }
+.main-nav a { display: block; padding: 10px 12px; color: #fff; text-decoration: none; border-radius: 6px; }
+.main-nav a:hover { background: rgba(255,255,255,.15); }
+.main-nav a[aria-current="page"] { background: var(--c-accent); color: var(--c-text); }
+
+/* ---------- 3. Кнопки ---------- */
+.btn { display: inline-block; padding: .6em 1.2em; border: 2px solid var(--c-text); border-radius: 8px;
+       color: var(--c-text); text-decoration: none; font-weight: 700; background: transparent; cursor: pointer; }
+.btn:hover { background: var(--c-text); color: #fff; }
+.btn--primary { background: var(--c-accent); border-color: var(--c-accent); }
+.btn--primary:hover { background: #e59400; border-color: #e59400; color: var(--c-text); }
+a.btn[href$=".pdf"]::after { content: " ⤓"; }
+
+/* ---------- 4. Hero ---------- */
+.hero { background: linear-gradient(135deg, #14213d, #274472); color: #fff; padding: 48px 0; }
+.hero p { max-width: 55ch; }
+
+/* ---------- 5. Каркас і картки ---------- */
+.layout { display: grid; gap: 24px; padding-block: 32px; }
+.cards  { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+.card { position: relative; background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius);
+        padding: var(--space); transition: transform .2s, box-shadow .2s; }
+.card:hover:not(.card--featured) { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(20,33,61,.12); }
+.card--featured { border-color: var(--c-accent); }
+.card:first-child { grid-column: 1 / -1; }
+.card__title { margin: 0 0 4px; font-size: 1.2rem; }
+.card__meta  { margin: 0 0 8px; color: var(--c-muted); font-size: .9rem; }
+.card[data-new]::before { content: "НОВЕ"; position: absolute; top: 10px; right: 10px;
+  padding: 2px 8px; font-size: .75rem; font-weight: 700; background: var(--c-accent); color: var(--c-text); border-radius: 999px; }
+.card[data-topic="python"] { border-left: 4px solid #3776ab; }
+.card[data-topic="web"]    { border-left: 4px solid #e34f26; }
+.card:has(.btn[href$=".pdf"]) .card__meta::after { content: " · PDF"; }
+
+/* новини */
+.news { list-style: none; padding: 0; margin: 0; }
+.news li { padding: 8px 0; border-bottom: 1px solid var(--c-border); }
+.news li:last-child { border-bottom: 0; }
+.news time { font-weight: 700; margin-right: 6px; }
+
+/* ---------- 6. Форма ---------- */
+.form-section { padding-block: 16px 40px; }
+form { display: grid; gap: 8px; max-width: 560px; }
+label { font-weight: 700; }
+input, textarea { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid #b9c0cc; border-radius: 6px; background: #fff; }
+input:required { border-left: 4px solid var(--c-accent); }
+input:valid:not(:placeholder-shown), textarea:valid { border-color: #2e7d32; }
+input:invalid:not(:focus):not(:placeholder-shown) { border-color: #b00020; }
+::placeholder { color: #8a8f98; }
+
+/* ---------- 7. Підвал ---------- */
+.site-footer { background: var(--c-text); color: #d4d9e2; padding: 20px 0; text-align: center; }
+
+/* ---------- 8. Адаптивність (mobile-first) ---------- */
+@media (min-width: 768px) {
+  .burger { display: none; }
+  .main-nav { display: block; width: auto; }
+  .main-nav ul { display: flex; gap: 8px; }
+  .main-nav > ul > li + li { margin-top: 0; }
+}
+@media (min-width: 1000px) {
+  .layout { grid-template-columns: 1fr 300px; }
+  .card:first-child { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { .site-header, .site-footer, .btn { display: none; } }
+
+/* ---------- 9. Індивідуальне завдання (нові селектори) ---------- */
+::selection {
+  background: var(--c-accent);
+  color: var(--c-text);
+}
+:is(h1, h2) + p {
+  margin-top: 6px;
+}
+.card:nth-child(3n) {
+  background: #fdfaf3;
+}
+a[target="_blank"]::after {
+  content: " ↗";
+}
+.news li::marker {
+  color: var(--c-accent);
+}
+input[type="checkbox"]:checked + label {
+  color: var(--c-link);
+  font-weight: 700;
+}
